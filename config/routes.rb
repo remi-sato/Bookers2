@@ -19,6 +19,7 @@ Rails.application.routes.draw do
   end
   resources :groups do
    resource :group_users, only: [:create, :destroy]
+   resource :event_mail, only: [:new, :create]
   end
 
   root to: "homes#top"

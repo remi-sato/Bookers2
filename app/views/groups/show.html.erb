@@ -96,6 +96,13 @@
     <% end %>
 
    </td>
+   <td>
+    <% if current_user == @owner_user  %>
+     <%= button_to "Notice an Event",
+       new_group_event_mail_path(@group),
+       method: :get, class: "btn btn-info text-white " %>
+    <% end %> 
+   </td>
   </tr>
  </tbody>
 </table>
