@@ -53,6 +53,13 @@ end
    unless user.id == current_user.id
     redirect_to user_path(current_user)
    end
-  end 
+ end 
+
+ def ensure_guest_user
+  @user=User.find(params[:id])
+  if @user.guest_user?
+    redirect_to user_path(Current.user),notice:"ゲストユーザーはプロフィール編集画面へ遷移できません。"
+  end
+ end
 
 end

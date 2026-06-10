@@ -26,6 +26,8 @@ Rails.application.routes.draw do
   get "/home/about",to:"homes#about",as: "home_about"
   get "/search" => "searches#search"
 
+  post "guest_sign_in", to: "guest_sessions#create", as: :guest_sign_in
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
