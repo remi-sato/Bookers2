@@ -21,6 +21,7 @@ Rails.application.routes.draw do
    resource :group_users, only: [:create, :destroy]
    resource :event_mail, only: [:new, :create]
   end
+  resources :notifications, only: [:update]
 
   root to: "homes#top"
   get "/home/about",to:"homes#about",as: "home_about"

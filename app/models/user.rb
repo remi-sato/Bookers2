@@ -27,6 +27,7 @@ class User < ApplicationRecord
 
   has_many :group_users, dependent: :destroy
   has_many :groups, through: :group_users
+  has_many :notifications,dependent: :destroy
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 
